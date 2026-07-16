@@ -1,0 +1,6 @@
+# Fichiers internes au projet, à ne pas publier sur GitHub
+JOURNAL.md
+
+# Fichiers systeme Windows
+Thumbs.db
+desktop.ini
