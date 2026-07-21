@@ -10,8 +10,26 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Glamode Boutique | Prêt-à-porter &amp; Accessoires">
 <meta property="og:description" content="Prêt-à-porter et accessoires en Tunisie. Commande simple via WhatsApp, livraison partout en Tunisie.">
-<meta property="og:image" content="images/hero.jpg">
+<meta property="og:url" content="https://mouadhkhelifi-png.github.io/glamode-site/">
+<meta property="og:image" content="https://mouadhkhelifi-png.github.io/glamode-site/images/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1600">
 <meta property="og:locale" content="fr_TN">
+<link rel="canonical" href="https://mouadhkhelifi-png.github.io/glamode-site/">
+<!-- ============ PIXEL META (Facebook / Instagram Ads) ============
+     Pour activer : 1) créez le pixel dans le Gestionnaire d'événements Meta
+     2) remplacez VOTRE_PIXEL_ID ci-dessous  3) décommentez le bloc
+     4) demandez à Claude d'ajouter le bandeau de consentement RGPD
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'VOTRE_PIXEL_ID');
+fbq('track', 'PageView');
+</script>
+================================================================ -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e0d0c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23e4c878' font-family='Georgia,serif'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="images/hero.jpg">
 <script type="application/ld+json">
@@ -128,6 +146,7 @@
   .hero{
     position:relative;height:100vh;min-height:560px;overflow:hidden;
     color:#fff;
+    max-width:none;padding:0;margin:0; /* pleine largeur : annule la limite des sections */
   }
   .hero-bg{
     position:absolute;inset:0;
@@ -256,12 +275,12 @@
   /* ---------- Story / brand (texte au-dessus, vidéo large 16:9, style LV) ---------- */
   .story{
     background:var(--beige);color:var(--black);
-    max-width:100%;padding:100px 40px;text-align:center;
+    max-width:100%;padding:100px 0 0;text-align:center;
   }
-  .story-text{max-width:680px;margin:0 auto 50px;}
+  .story-text{max-width:680px;margin:0 auto 50px;padding:0 24px;}
   .story-img{
-    position:relative;border-radius:14px;overflow:hidden;
-    max-width:1320px;margin:0 auto;aspect-ratio:16/9;
+    position:relative;overflow:hidden;
+    max-width:100%;margin:0 auto;aspect-ratio:16/9;
     background:url('images/boutique-story.jpg') center/cover no-repeat;
   }
   .story-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
@@ -270,7 +289,7 @@
   .story-text p{color:#555;font-size:14px;line-height:1.85;margin-bottom:16px;font-weight:300;}
   .story-text .btn-outline{color:var(--black);border-color:var(--black);}
   .story-text .btn-outline:hover{background:var(--black);color:#fff;}
-  @media(max-width:900px){.story{padding:80px 20px;}}
+  @media(max-width:900px){.story{padding:80px 0 0;}}
 
   /* ---------- Services (style LV "La Maison") ---------- */
   .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
@@ -490,7 +509,6 @@
     display:flex;align-items:center;gap:14px;background:#f6f5f3;padding:18px 20px;
     font-size:12.5px;color:#4a463f;margin-top:34px;border-radius:8px;line-height:1.6;
   }
-  .sg-silhouette{display:block;margin:10px auto 26px;max-width:250px;}
   .sg-table{width:100%;border-collapse:collapse;margin-bottom:26px;font-size:13px;}
   .sg-table th,.sg-table td{border:1px solid #eee;padding:10px;text-align:center;}
   .sg-table th{background:#faf8f3;font-weight:500;}
@@ -696,7 +714,7 @@
     <a href="#contact" class="btn btn-outline">Nous découvrir</a>
   </div>
   <div class="story-img reveal">
-    <video id="storyVideo" autoplay muted loop playsinline poster="images/boutique-story.jpg" aria-label="Vidéo de la boutique Glamode">
+    <video id="storyVideo" muted loop playsinline preload="none" poster="images/boutique-story.jpg" aria-label="Vidéo de la boutique Glamode">
       <source src="videos/boutique.mp4" type="video/mp4">
     </video>
   </div>
@@ -747,8 +765,8 @@
 <div class="newsletter">
   <h2>Restez informée</h2>
   <p>Recevez en avant-première nos nouveautés et offres exclusives.</p>
-  <form class="nl-form" id="nlForm" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
-    <input type="email" placeholder="Votre adresse e-mail" required aria-label="Votre adresse e-mail">
+  <form class="nl-form" id="nlForm">
+    <input type="email" name="email" placeholder="Votre adresse e-mail" required aria-label="Votre adresse e-mail">
     <button type="submit">S'inscrire</button>
   </form>
   <label class="nl-consent">
@@ -985,40 +1003,6 @@
   <div class="sg-how">
     <h4>Comment mesurer</h4>
     <p style="font-size:12.5px;color:var(--grey);line-height:1.7;margin-bottom:18px;">Afin de choisir la bonne taille, prenez les mesures suivantes à l'aide d'un ruban à mesurer. Si nécessaire, demandez de l'aide pour prendre vos mesures.</p>
-    <svg class="sg-silhouette" viewBox="0 0 320 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M138 38 C138 24 150 16 160 16 C170 16 182 24 182 38 C182 52 176 64 168 70 C164 73 156 73 152 70 C144 64 138 52 138 38 Z"/>
-        <path d="M160 12 C142 12 128 24 127 44 C126 68 130 96 122 130 C118 148 112 162 108 172"/>
-        <path d="M160 12 C178 12 192 24 193 44 C194 68 190 96 198 130 C202 148 208 162 212 172"/>
-        <path d="M132 40 C130 70 132 96 126 124 C123 140 118 154 114 164"/>
-        <path d="M152 71 C153 79 152 86 149 92"/>
-        <path d="M168 71 C167 79 168 86 171 92"/>
-        <path d="M149 92 C136 96 122 100 114 108 C104 118 100 136 98 156 C96 176 96 200 94 224 C92 248 88 272 86 296 C85 308 85 320 88 330 C90 337 92 344 92 350 C92 358 88 366 86 372 C85 376 88 379 91 377 C94 375 96 372 98 370 C100 374 103 375 105 371 C108 374 111 373 112 369 C115 371 118 369 118 365 C120 361 121 355 121 349 C121 341 119 333 118 326 C117 316 118 305 120 294 C124 272 130 250 133 228"/>
-        <path d="M120 150 C117 172 114 196 112 220 C110 244 108 268 107 290 C106 302 107 314 109 324"/>
-        <path d="M171 92 C184 96 198 100 206 108 C216 118 220 136 222 156 C224 176 224 200 226 224 C228 248 232 272 234 296 C235 308 235 320 232 330 C230 337 228 344 228 350 C228 358 232 366 234 372 C235 376 232 379 229 377 C226 375 224 372 222 370 C220 374 217 375 215 371 C212 374 209 373 208 369 C205 371 202 369 202 365 C200 361 199 355 199 349 C199 341 201 333 202 326 C203 316 202 305 200 294 C196 272 190 250 187 228"/>
-        <path d="M200 150 C203 172 206 196 208 220 C210 244 212 268 213 290 C214 302 213 314 211 324"/>
-        <path d="M133 228 C136 210 138 190 137 172 C136 158 132 148 126 140"/>
-        <path d="M187 228 C184 210 182 190 183 172 C184 158 188 148 194 140"/>
-        <path d="M133 228 C130 248 126 264 124 282 C122 300 124 316 130 330"/>
-        <path d="M187 228 C190 248 194 264 196 282 C198 300 196 316 190 330"/>
-        <path d="M130 330 C136 348 142 368 144 392 C146 420 144 452 142 484 C140 516 138 548 138 576 C138 590 139 602 140 612"/>
-        <path d="M190 330 C184 348 178 368 176 392 C174 420 176 452 178 484 C180 516 182 548 182 576 C182 590 181 602 180 612"/>
-        <path d="M158 344 C158 362 156 384 156 406 C156 434 158 462 158 490 C158 520 157 550 157 574 C157 588 156 600 155 610"/>
-        <path d="M162 344 C162 362 164 384 164 406 C164 434 163 462 163 490 C163 520 164 550 164 574 C164 588 165 600 166 610"/>
-        <path d="M140 612 C140 618 138 622 132 624 C128 626 128 628 133 628 C140 628 148 627 152 624 C155 622 156 616 155 610"/>
-        <path d="M180 612 C180 618 182 622 188 624 C192 626 192 628 187 628 C180 628 172 627 168 624 C165 622 164 616 166 610"/>
-      </g>
-      <g stroke="#767676" stroke-width="1.2" stroke-dasharray="3 4">
-        <line x1="112" y1="160" x2="240" y2="160"/>
-        <line x1="122" y1="228" x2="240" y2="228"/>
-        <line x1="118" y1="296" x2="240" y2="296"/>
-      </g>
-      <g font-family="Poppins, sans-serif" font-size="20" fill="#19110b">
-        <text x="250" y="167">1</text>
-        <text x="250" y="235">2</text>
-        <text x="250" y="303">3</text>
-      </g>
-    </svg>
     <div class="sg-how-row"><span class="n">1</span><p><strong>Buste :</strong> placez le ruban à mesurer dans le dos, sous les bras et sur la partie la plus large de votre buste.</p></div>
     <div class="sg-how-row"><span class="n">2</span><p><strong>Taille :</strong> placez le ruban autour de votre taille naturelle, sur la partie la plus étroite, ajusté sans être trop serré.</p></div>
     <div class="sg-how-row"><span class="n">3</span><p><strong>Hanches :</strong> placez le ruban sur vos hanches, autour de la partie la plus forte.</p></div>
@@ -1795,12 +1779,384 @@ const io = new IntersectionObserver(entries=>{
 },{threshold:0.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+/* ===================== Vidéo boutique : chargement différé (économie data mobile) ===================== */
+const storyV = document.getElementById('storyVideo');
+if(storyV){
+  const vio = new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){ storyV.play().catch(()=>{}); vio.disconnect(); }
+    });
+  },{rootMargin:'300px'});
+  vio.observe(storyV);
+}
+
+/* ===================== Newsletter : envoi réel vers la boîte mail (FormSubmit, gratuit) ===================== */
+document.getElementById('nlForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const f = e.target;
+  const email = f.querySelector('input[type=email]').value.trim();
+  const btn = f.querySelector('button');
+  btn.disabled = true;
+  try{
+    await fetch('https://formsubmit.co/ajax/glamodebyfaten@gmail.com', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify({ email: email, _subject: 'Nouvelle inscription newsletter Glamode' })
+    });
+    showToast('Merci pour votre inscription !');
+    f.reset();
+  }catch(err){
+    showToast("Inscription impossible pour le moment, réessayez plus tard.");
+  }
+  btn.disabled = false;
+});
+
 /* ===================== Init ===================== */
 renderFilters();
 renderProducts();
 renderCart();
 updateFavCount();
 syncHeroLayout();
+</script>
+
+<!-- ============================================================
+     CHATBOT GLAMODE (FR / AR / EN) — WhatsApp + n8n prêt
+     Bloc autonome : ne touche à rien d'autre dans la page.
+     ============================================================ -->
+<style>
+  .gchat-btn{
+    position:fixed;bottom:24px;right:24px;z-index:640;width:58px;height:58px;border-radius:50%;
+    background:var(--black);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(25,17,11,.35);transition:transform .25s ease;
+  }
+  .gchat-btn:hover{transform:scale(1.08);}
+  .gchat-btn svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .gchat-panel{
+    position:fixed;bottom:96px;right:24px;z-index:641;width:370px;max-width:calc(100vw - 32px);
+    height:540px;max-height:calc(100vh - 130px);background:#fff;border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 18px 60px rgba(25,17,11,.28);
+    opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .25s ease,transform .25s ease;
+  }
+  .gchat-panel.open{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .gchat-head{background:var(--black);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;}
+  .gchat-head .ttl{font-size:14px;font-weight:500;letter-spacing:1px;flex:1;}
+  .gchat-head .ttl small{display:block;font-size:10px;font-weight:300;letter-spacing:.5px;opacity:.75;}
+  .gchat-lang{display:flex;gap:4px;}
+  .gchat-lang button{
+    background:rgba(255,255,255,.12);border:none;color:#fff;font-size:10.5px;padding:4px 8px;border-radius:10px;
+    cursor:pointer;letter-spacing:.5px;font-family:inherit;
+  }
+  .gchat-lang button.on{background:#fff;color:var(--black);font-weight:600;}
+  .gchat-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1;padding:0 2px;}
+  .gchat-body{flex:1;overflow-y:auto;padding:14px;background:#faf8f5;display:flex;flex-direction:column;gap:10px;}
+  .gchat-msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-line;}
+  .gchat-msg.bot{background:#fff;border:1px solid #eee;border-bottom-left-radius:4px;align-self:flex-start;}
+  .gchat-msg.user{background:var(--black);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
+  .gchat-msg[dir="rtl"]{text-align:right;}
+  .gchat-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;align-self:flex-start;max-width:88%;display:flex;gap:10px;}
+  .gchat-card .im{width:58px;height:72px;border-radius:8px;background-size:cover;background-position:center;flex-shrink:0;}
+  .gchat-card .inf{flex:1;min-width:0;}
+  .gchat-card .nm{font-size:12.5px;font-weight:500;margin-bottom:2px;}
+  .gchat-card .pr{font-size:12px;color:var(--gold);font-weight:600;margin-bottom:6px;}
+  .gchat-sizes{display:flex;gap:4px;margin-bottom:7px;flex-wrap:wrap;}
+  .gchat-sizes span{
+    font-size:10.5px;border:1px solid #ddd;border-radius:8px;padding:2px 7px;cursor:pointer;user-select:none;
+  }
+  .gchat-sizes span.on{background:var(--black);color:#fff;border-color:var(--black);}
+  .gchat-wa{
+    display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;text-decoration:none;
+    font-size:11.5px;font-weight:500;padding:7px 12px;border-radius:18px;letter-spacing:.3px;
+  }
+  .gchat-wa svg{width:14px;height:14px;fill:currentColor;}
+  .gchat-quick{display:flex;gap:6px;padding:8px 12px;flex-wrap:wrap;background:#faf8f5;border-top:1px solid #f0ede8;}
+  .gchat-quick button{
+    background:#fff;border:1px solid #e2ded8;border-radius:14px;font-size:11px;padding:5px 11px;cursor:pointer;
+    font-family:inherit;color:var(--black);
+  }
+  .gchat-quick button:hover{background:var(--black);color:#fff;border-color:var(--black);}
+  .gchat-foot{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #eee;}
+  .gchat-foot input{
+    flex:1;border:1px solid #ddd;border-radius:20px;padding:10px 15px;font-size:13px;font-family:inherit;outline:none;
+  }
+  .gchat-foot input:focus{border-color:var(--black);}
+  .gchat-foot button{
+    width:40px;height:40px;border-radius:50%;background:var(--black);color:#fff;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .gchat-foot button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  @media(max-width:480px){
+    .gchat-panel{right:16px;bottom:88px;}
+    .gchat-btn{bottom:18px;right:16px;}
+  }
+</style>
+
+<button class="gchat-btn" id="gchatBtn" aria-label="Ouvrir l'assistant Glamode">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5.5L3 22.5V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="13.5" y2="14"/></svg>
+</button>
+
+<div class="gchat-panel" id="gchatPanel" role="dialog" aria-label="Assistant Glamode">
+  <div class="gchat-head">
+    <div class="ttl">GLAMODE ASSISTANT<small id="gchatSub">Réponse instantanée</small></div>
+    <div class="gchat-lang">
+      <button data-lang="fr" class="on">FR</button>
+      <button data-lang="ar">AR</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <button class="gchat-close" id="gchatClose" aria-label="Fermer">&times;</button>
+  </div>
+  <div class="gchat-body" id="gchatBody"></div>
+  <div class="gchat-quick" id="gchatQuick"></div>
+  <div class="gchat-foot">
+    <input type="text" id="gchatInput" placeholder="Écrivez votre message..." aria-label="Votre message">
+    <button id="gchatSend" aria-label="Envoyer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+/* ============ CONFIGURATION (à modifier ici) ============ */
+const GL = {
+  whatsapp: "21655539203",           /* numéro WhatsApp du chatbot */
+  useN8n: false,                     /* passer à true quand n8n est prêt */
+  n8nWebhook: "https://VOTRE-INSTANCE-N8N/webhook/glamode-chat"
+};
+/* Catalogue : lié automatiquement aux produits du site (PRODUCTS).
+   Pour changer un prix, modifiez-le une seule fois dans PRODUCTS plus haut :
+   le site ET le chatbot affichent le nouveau prix instantanément. */
+const CATALOG = (typeof PRODUCTS !== "undefined") ? PRODUCTS : [];
+const SIZES_BOT = ["S","M","L","XL"];
+
+/* ============ TEXTES FR / AR / EN ============ */
+const T = {
+  fr: {
+    sub: "Réponse instantanée",
+    ph: "Écrivez votre message...",
+    hello: "Bonjour et bienvenue chez Glamode 👋\nJe peux vous renseigner sur nos produits, les prix, les tailles et la livraison. Comment puis-je vous aider ?",
+    quick: ["Voir les produits","Livraison","Guide des tailles","Parler sur WhatsApp"],
+    delivery: "🚚 Livraison partout en Tunisie en 24-72h :\n• Grand Tunis : 7 DT\n• Autres régions : 12 DT\n• GRATUITE dès 300 DT d'achat\nPaiement à la livraison (cash).",
+    sizes: "📏 Nos tailles vont de S à XL :\n• S : poitrine 84 / taille 66 / hanches 90 cm\n• M : 90 / 72 / 96 cm\n• L : 96 / 78 / 102 cm\n• XL : 102 / 84 / 108 cm\nBesoin d'un conseil ? Nos conseillères sont là sur WhatsApp.",
+    payment: "💵 Paiement à la livraison (cash), en toute confiance. Le montant exact est confirmé avec vous sur WhatsApp avant l'envoi.",
+    products: "Voici nos pièces phares 👗 Cliquez sur le bouton vert pour commander directement :",
+    notfound: "Je n'ai pas trouvé ce produit précis. Voici notre sélection :",
+    human: "Avec plaisir ! Cliquez ici pour parler directement à notre conseillère :",
+    humanBtn: "Ouvrir WhatsApp",
+    exchange: "🔄 Échange possible sous 7 jours en boutique, article non porté avec son étiquette.",
+    fallback: "Je ne suis pas sûr d'avoir compris 🤔 Vous pouvez utiliser les boutons ci-dessous, ou parler directement à notre conseillère sur WhatsApp.",
+    order: "Bonjour Glamode, je souhaite commander : ",
+    size: "Taille"
+  },
+  ar: {
+    sub: "رد فوري",
+    ph: "...اكتب رسالتك",
+    hello: "مرحبا بيك في غلامود 👋\nنجم نعاونك في المنتوجات، الأسعار، المقاسات والتوصيل. كيفاش نخدمك؟",
+    quick: ["شوف المنتوجات","التوصيل","دليل المقاسات","كلمنا واتساب"],
+    delivery: "🚚 التوصيل لكل ولايات تونس في 24-72 ساعة :\n• تونس الكبرى : 7 دنانير\n• بقية الولايات : 12 دينار\n• مجاني من 300 دينار\nالخلاص عند الاستلام.",
+    sizes: "📏 المقاسات من S إلى XL :\n• S : صدر 84 / خصر 66 / أرداف 90 صم\n• M : 90 / 72 / 96 صم\n• L : 96 / 78 / 102 صم\n• XL : 102 / 84 / 108 صم\nتحب نصيحة؟ كلمنا على الواتساب.",
+    payment: "💵 الخلاص عند الاستلام (كاش). نأكدو معاك المبلغ على الواتساب قبل الإرسال.",
+    products: "هاذم أحلى القطع متاعنا 👗 اضغط على الزر الأخضر باش تكوماندي :",
+    notfound: "ما لقيتش المنتوج هذا بالضبط. هاذي مجموعتنا :",
+    human: "بكل فرحة ! اضغط هنا باش تحكي مباشرة مع مستشارتنا :",
+    humanBtn: "افتح الواتساب",
+    exchange: "🔄 التبديل ممكن في 7 أيام في المحل، القطعة ما تلبستش وبالتيكات متاعها.",
+    fallback: "ما فهمتش مليح 🤔 استعمل الأزرار الي تحت، ولا كلمنا مباشرة على الواتساب.",
+    order: "أهلا غلامود، نحب نكوماندي : ",
+    size: "المقاس"
+  },
+  en: {
+    sub: "Instant reply",
+    ph: "Type your message...",
+    hello: "Hello and welcome to Glamode 👋\nI can help you with our products, prices, sizes and delivery. How can I help?",
+    quick: ["See products","Delivery","Size guide","Chat on WhatsApp"],
+    delivery: "🚚 Delivery all over Tunisia in 24-72h:\n• Greater Tunis: 7 TND\n• Other regions: 12 TND\n• FREE from 300 TND\nCash on delivery.",
+    sizes: "📏 Our sizes run from S to XL:\n• S: bust 84 / waist 66 / hips 90 cm\n• M: 90 / 72 / 96 cm\n• L: 96 / 78 / 102 cm\n• XL: 102 / 84 / 108 cm\nNeed advice? Our team is on WhatsApp.",
+    payment: "💵 Cash on delivery. The exact amount is confirmed with you on WhatsApp before shipping.",
+    products: "Here are our best pieces 👗 Tap the green button to order directly:",
+    notfound: "I couldn't find that exact product. Here is our selection:",
+    human: "Sure! Tap here to talk directly to our advisor:",
+    humanBtn: "Open WhatsApp",
+    exchange: "🔄 Exchange within 7 days in store, unworn item with its tag.",
+    fallback: "I'm not sure I understood 🤔 Use the buttons below, or talk directly to our advisor on WhatsApp.",
+    order: "Hello Glamode, I would like to order: ",
+    size: "Size"
+  }
+};
+
+let lang = "fr";
+
+/* ============ DÉTECTION DE LANGUE ============ */
+function detectLang(text){
+  if(/[؀-ۿ]/.test(text)) return "ar";                        /* caractères arabes */
+  const t = " " + text.toLowerCase() + " ";
+  if(/[a-zA-Z]/.test(text) && /\b(hi|hello|hey|price|how|much|size|delivery|ship|order|buy|thanks|please|what|do|you|the|is|can)\b/.test(t)) return "en";
+  if(/[a-zA-ZÀ-ſ]/.test(text)) return "fr";
+  return lang;
+}
+
+/* ============ ÉLÉMENTS ============ */
+const panel = document.getElementById("gchatPanel");
+const body = document.getElementById("gchatBody");
+const quick = document.getElementById("gchatQuick");
+const input = document.getElementById("gchatInput");
+let started = false;
+
+function setLang(l){
+  lang = l;
+  document.querySelectorAll(".gchat-lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===l));
+  document.getElementById("gchatSub").textContent = T[l].sub;
+  input.placeholder = T[l].ph;
+  input.dir = (l==="ar") ? "rtl" : "ltr";
+  renderQuick();
+}
+
+function renderQuick(){
+  const acts = ["products","delivery","sizes","human"];
+  quick.innerHTML = T[lang].quick.map((q,i)=>`<button data-act="${acts[i]}">${q}</button>`).join("");
+  quick.querySelectorAll("button").forEach(b=>{
+    b.addEventListener("click", ()=>{ addMsg(b.textContent, "user"); respond(b.dataset.act, ""); });
+  });
+}
+
+function addMsg(text, who){
+  const d = document.createElement("div");
+  d.className = "gchat-msg " + who;
+  d.textContent = text;
+  if(/[؀-ۿ]/.test(text)) d.dir = "rtl";
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+  return d;
+}
+
+function waLink(product, size){
+  let msg = T[lang].order + product.name + " (" + product.price + " DT)";
+  if(size) msg += " - " + T[lang].size + " " + size;
+  return "https://wa.me/" + GL.whatsapp + "?text=" + encodeURIComponent(msg);
+}
+
+function addProductCard(p){
+  const card = document.createElement("div");
+  card.className = "gchat-card";
+  card.innerHTML = `
+    <div class="im" style="background-image:url('${p.img}');"></div>
+    <div class="inf">
+      <div class="nm">${p.name}</div>
+      <div class="pr">${p.price} DT${p.oldPrice && p.oldPrice > p.price ? ` <s style="color:#999;font-weight:400;">${p.oldPrice} DT</s>` : ""}</div>
+      <div class="gchat-sizes">${SIZES_BOT.map(s=>`<span data-s="${s}">${s}</span>`).join("")}</div>
+      <a class="gchat-wa" href="${waLink(p, null)}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.8.8c.2.1.4.2.5.3 0 .1 0 .7-.2 1.3z" fill="currentColor" stroke="none"/></svg>
+        WhatsApp
+      </a>
+    </div>`;
+  let chosen = null;
+  card.querySelectorAll(".gchat-sizes span").forEach(sp=>{
+    sp.addEventListener("click", ()=>{
+      chosen = sp.dataset.s;
+      card.querySelectorAll(".gchat-sizes span").forEach(x=>x.classList.toggle("on", x===sp));
+      card.querySelector(".gchat-wa").href = waLink(p, chosen);
+    });
+  });
+  body.appendChild(card);
+  body.scrollTop = body.scrollHeight;
+}
+
+function addWaButton(){
+  const d = document.createElement("div");
+  d.className = "gchat-msg bot";
+  d.innerHTML = `<a class="gchat-wa" href="https://wa.me/${GL.whatsapp}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="currentColor" stroke="none"/></svg>
+    ${T[lang].humanBtn}</a>`;
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+
+/* ============ RECHERCHE PRODUITS ============ */
+function findProducts(text){
+  const q = text.toLowerCase();
+  const hits = CATALOG.filter(p=>{
+    const words = (p.name + " " + p.cat).toLowerCase().split(/[\s,'-]+/);
+    return words.some(w=> w.length > 3 && q.includes(w));
+  });
+  return hits.length ? hits.slice(0,4) : null;
+}
+
+/* ============ INTENTIONS ============ */
+const INTENTS = [
+  { act:"delivery", re:/livraison|livrer|frais|d[ée]lai|exp[ée]di|توصيل|تسليم|يوصل|delivery|shipping|ship/i },
+  { act:"sizes", re:/taille|mesure|guide|مقاس|قياس|size|measurement/i },
+  { act:"payment", re:/paiement|payer|cash|esp[eè]ce|خلاص|فلوس|نخلص|pay|payment/i },
+  { act:"exchange", re:/[ée]change|retour|rembours|تبديل|رجوع|exchange|return|refund/i },
+  { act:"human", re:/whatsapp|conseill|humain|agent|واتساب|مستشار|إنسان|human|advisor|talk/i },
+  { act:"products", re:/prix|co[uû]te|combien|produit|article|mod[eè]le|collection|acheter|commander|voir|بقداش|قداش|سومة|منتوج|موديل|نكوماندي|طلبية|نشري|price|cost|much|product|order|buy|see|show/i },
+  { act:"hello", re:/bonjour|salut|bonsoir|coucou|مرحبا|أهلا|سلام|عسلامة|صباح|hello|hi|hey|good/i }
+];
+
+function respond(act, text){
+  if(act==="delivery") return addMsg(T[lang].delivery, "bot");
+  if(act==="sizes") return addMsg(T[lang].sizes, "bot");
+  if(act==="payment") return addMsg(T[lang].payment, "bot");
+  if(act==="exchange") return addMsg(T[lang].exchange, "bot");
+  if(act==="hello") return addMsg(T[lang].hello, "bot");
+  if(act==="human"){ addMsg(T[lang].human, "bot"); addWaButton(); return; }
+  if(act==="products"){
+    const hits = text ? findProducts(text) : null;
+    addMsg(hits ? T[lang].products : (text ? T[lang].notfound : T[lang].products), "bot");
+    (hits || CATALOG.slice(0,4)).forEach(addProductCard);
+    return;
+  }
+  addMsg(T[lang].fallback, "bot"); addWaButton();
+}
+
+/* ============ n8n (agent IA) ============ */
+async function askN8n(text){
+  try{
+    const r = await fetch(GL.n8nWebhook, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ message:text, lang:lang, source:"site-glamode" })
+    });
+    const d = await r.json();
+    return d.reply || T[lang].fallback;
+  }catch(e){ return T[lang].fallback; }
+}
+
+/* ============ ENVOI ============ */
+async function send(){
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = "";
+  addMsg(text, "user");
+  const dl = detectLang(text);
+  if(dl !== lang) setLang(dl);
+  if(GL.useN8n){
+    const typing = addMsg("...", "bot");
+    const reply = await askN8n(text);
+    typing.textContent = reply;
+    if(/[؀-ۿ]/.test(reply)) typing.dir = "rtl";
+    return;
+  }
+  const hit = INTENTS.find(i=>i.re.test(text));
+  const prodHits = findProducts(text);
+  if(prodHits && (!hit || hit.act==="products" || hit.act==="hello")){ respond("products", text); return; }
+  respond(hit ? hit.act : "fallback", text);
+}
+
+/* ============ OUVERTURE / FERMETURE ============ */
+document.getElementById("gchatBtn").addEventListener("click", ()=>{
+  panel.classList.toggle("open");
+  if(panel.classList.contains("open")){
+    if(!started){ started = true; addMsg(T[lang].hello, "bot"); }
+    setTimeout(()=>input.focus(), 150);
+  }
+});
+document.getElementById("gchatClose").addEventListener("click", ()=> panel.classList.remove("open"));
+document.querySelectorAll(".gchat-lang button").forEach(b=>{
+  b.addEventListener("click", ()=>{ setLang(b.dataset.lang); addMsg(T[lang].hello, "bot"); });
+});
+document.getElementById("gchatSend").addEventListener("click", send);
+input.addEventListener("keydown", (e)=>{ if(e.key==="Enter") send(); });
+
+setLang("fr");
+})();
 </script>
 
 </body>

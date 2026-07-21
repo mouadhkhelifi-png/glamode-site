@@ -1,5 +1,6 @@
 # Fichiers internes au projet, à ne pas publier sur GitHub
 JOURNAL.md
+index_backup_*.html*
 
 # Fichiers systeme Windows
 Thumbs.db

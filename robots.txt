@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mouadhkhelifi-png.github.io/glamode-site/sitemap.xml
